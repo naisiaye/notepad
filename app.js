@@ -2,6 +2,11 @@ import express from "express";
 const app = express();
 export default app;
 
+app.use(express.json());
+
+import notesRouter from "./api/notes";
+app.use("/notes", notesRouter);
+
 // Simple logging middleware
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.originalUrl}`);

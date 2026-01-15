@@ -58,6 +58,7 @@ export function getNotes() {
  */
 export function getNoteById(id) {
   // TODO
+  return notes.find((note) => note.id === id);
 }
 
 /**
@@ -66,6 +67,12 @@ export function getNoteById(id) {
  * @param {string} text - the text of the note to add
  * @returns {Note} the newly created note
  */
+
 export function addNote(text) {
-  // TODO
+  const Note = {};
+  const newID = notes[notes.length - 1].id + 1;
+  Note.id = newID;
+  Note.text = text;
+  notes.push(Note);
+  return Note;
 }
